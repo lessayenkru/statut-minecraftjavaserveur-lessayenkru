@@ -93,7 +93,6 @@
     <p class="sous-titre">Serveur Minecraft Java (PC)</p>
 
     <div class="voyant" id="voyant"></div>
-    <img id="badge" alt="Statut">
     <p class="etat" id="etat">Vérification…</p>
     <p class="maj" id="maj"></p>
 
@@ -248,8 +247,8 @@
 /* ================= CONFIG ================= */
 const CONFIG = {
   nom: "Les Sayenkru",
-  // Lien du badge healthchecks.io au format JSON du serveur Java. Vide = « En préparation ».
-  badgeJson: "",
+  // Statut du serveur Java, donné par l'espace membres
+  statut: "https://accounts.status-serverbedrockminecraft-lessayenkru.rtech-tresbell.fr/api/statut/java",
   // Lien d'invitation Discord (optionnel). Laisse "" pour masquer le bouton.
   discord: "",
   // Adresse de l'espace membres (le Worker Cloudflare)
@@ -275,22 +274,11 @@ function heure() {
 }
 
 async function verifier() {
-  if (!CONFIG.badgeJson) { $("etat").textContent = "🛠️ En préparation"; return; }
-  try {
-    const r = await fetch(CONFIG.badgeJson + "?t=" + Date.now(), { cache: "no-store" });
-    if (!r.ok) throw new Error(r.status);
-    const data = await r.json();
-    $("badge").style.display = "none";
-    $("voyant").style.display = "";
-    $("voyant").className = "voyant " + (TEXTES[data.status] ? data.status : "");
-    $("etat").textContent = TEXTES[data.status] || "❔ Statut inconnu";
-  } catch (e) {
-    // Plan B : si le navigateur bloque le JSON, on affiche le badge image officiel
-    $("voyant").style.display = "none";
-    $("badge").src = CONFIG.badgeJson.replace(/\.json$/, ".svg") + "?t=" + Date.now();
-    $("badge").style.display = "block";
-    $("etat").textContent = "";
-  }
+  let d = {};
+  try { d = await (await fetch(CONFIG.statut + "?t=" + Date.now(), { cache: "no-store" })).json(); } catch {}
+  $("voyant").className = "voyant " + (TEXTES[d.status] ? d.status : "");
+  $("etat").textContent = d.status === "absent" ? "🛠️ En préparation"
+    : (TEXTES[d.status] || "❔ Statut inconnu") + (d.status === "up" ? " · " + d.joueurs + "/" + d.max + " joueurs" : "");
   $("maj").textContent = heure();
 }
 
