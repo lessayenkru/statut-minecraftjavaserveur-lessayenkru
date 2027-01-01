@@ -132,6 +132,12 @@
   [Net.ServicePointManager]::SecurityProtocol = 'Tls12'
   $mc = "$env:APPDATA\.minecraft"; $mods = "$mc\mods"
   if (-not (Test-Path "$mc\launcher_profiles*.json")) { throw "Lance Minecraft Java une fois, ferme-le, puis recolle la commande." }
+  $jeu = Get-Process javaw -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle -like "Minecraft*" }
+  if ($jeu) {
+    $jeu | ForEach-Object { [void]$_.CloseMainWindow() }
+    $jeu | Wait-Process -Timeout 60 -ErrorAction SilentlyContinue
+    $jeu | Where-Object { -not $_.HasExited } | Stop-Process -Force
+  }
   Get-Process MinecraftLauncher, Minecraft -ErrorAction SilentlyContinue | Stop-Process -Force
 
   Write-Host "1/3 Java 21" -ForegroundColor Green
@@ -152,9 +158,11 @@
 
   Write-Host "3/3 Mods" -ForegroundColor Green
   New-Item -ItemType Directory -Force $mods | Out-Null
-  Remove-Item "$mods\*SecurityCraft*.jar", "$mods\animalx*.jar" -ErrorAction SilentlyContinue
+  Remove-Item "$mods\*SecurityCraft*.jar", "$mods\animalx*.jar", "$mods\powadmingui*.jar" -ErrorAction SilentlyContinue
   Invoke-WebRequest -UseBasicParsing "https://cdn.modrinth.com/data/v8jzRtAt/versions/X9nq0PvS/%5B1.21.1%5D%20SecurityCraft%20v1.10.2.1.jar" -OutFile "$mods\SecurityCraft-1.10.2.1.jar"
   Invoke-WebRequest -UseBasicParsing "https://cdn.modrinth.com/data/E6PtBqtC/versions/hHrXCC33/animalx_cats-1.0.1%2Bneoforge-1.21.1.jar" -OutFile "$mods\animalx_cats-1.0.1.jar"
+  Invoke-WebRequest -UseBasicParsing "https://mediafilez.forgecdn.net/files/7298/63/powadmingui-1.0.0.jar" -OutFile "$mods\powadmingui-1.0.0.jar"
+  if (Get-ChildItem "$mods\SecurityCraft*.jar", "$mods\animalx*.jar", "$mods\powadmingui*.jar" | Where-Object { $_.Length -lt 10000 }) { throw "Un mod est mal telecharge : recolle la commande." }
 
   Write-Host "Termine ! Mods installes :" -ForegroundColor Green
   Get-ChildItem "$mods\*.jar" | ForEach-Object { "  " + $_.Name }
@@ -173,12 +181,30 @@
           <ul>
             <li><a href="https://cdn.modrinth.com/data/v8jzRtAt/versions/X9nq0PvS/%5B1.21.1%5D%20SecurityCraft%20v1.10.2.1.jar" target="_blank" rel="noopener">SecurityCraft</a> : coffres à code (<strong>obligatoire</strong>)</li>
             <li><a href="https://cdn.modrinth.com/data/E6PtBqtC/versions/hHrXCC33/animalx_cats-1.0.1%2Bneoforge-1.21.1.jar" target="_blank" rel="noopener">AnimalX: Realistic Cats</a> : chats réalistes (<strong>obligatoire</strong>)</li>
+            <li><a href="https://www.curseforge.com/minecraft/mc-mods/pow-admin-gui/download/7298063" target="_blank" rel="noopener">Pow Admin GUI</a> : outil de l'admin (<strong>obligatoire</strong> pour entrer, même si tu ne t'en sers pas)</li>
             <li><a href="https://www.curseforge.com/minecraft/mc-mods/weather-glass/download/10608877" target="_blank" rel="noopener">Weather Glass</a> : pluie et givre sur les vitres (facultatif)</li>
           </ul></li>
         <li>Appuie sur <strong>Windows + R</strong>, tape <code>%APPDATA%\.minecraft</code> et valide.</li>
         <li>Mets les fichiers dans le dossier <code>mods</code> (crée-le s'il n'existe pas).</li>
       </ol>
       </details>
+    </div>
+
+    <div class="bloc important">
+      <h2>⚠️ À chaque installation de mod</h2>
+      <p><strong>Le jeu et le launcher Minecraft doivent être fermés</strong>, sinon le mod peut ne pas être pris en compte. Cette commande ferme les deux, même en arrière-plan. Ta partie est sauvegardée avant.</p>
+      <button class="secondaire" type="button" id="copierFermer" data-copie="cmdf">Copier la commande</button>
+      <pre class="commande" id="cmdf" tabindex="0">&amp; {
+  $jeu = Get-Process javaw -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle -like "Minecraft*" }
+  if ($jeu) {
+    $jeu | ForEach-Object { [void]$_.CloseMainWindow() }
+    $jeu | Wait-Process -Timeout 60 -ErrorAction SilentlyContinue
+    $jeu | Where-Object { -not $_.HasExited } | Stop-Process -Force
+  }
+  Get-Process MinecraftLauncher, Minecraft -ErrorAction SilentlyContinue | Stop-Process -Force
+  Write-Host "Minecraft et le launcher sont fermes." -ForegroundColor Green
+}</pre>
+      <p class="note">Les commandes d'installation de cette page le font déjà toutes seules. Utilise celle-ci quand tu ajoutes un mod à la main, comme Weather Glass.</p>
     </div>
 
     <div class="bloc">
@@ -192,6 +218,13 @@
   $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'
   [Net.ServicePointManager]::SecurityProtocol = 'Tls12'
   $mods = "$env:APPDATA\.minecraft\mods"
+  $jeu = Get-Process javaw -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle -like "Minecraft*" }
+  if ($jeu) {
+    $jeu | ForEach-Object { [void]$_.CloseMainWindow() }
+    $jeu | Wait-Process -Timeout 60 -ErrorAction SilentlyContinue
+    $jeu | Where-Object { -not $_.HasExited } | Stop-Process -Force
+  }
+  Get-Process MinecraftLauncher, Minecraft -ErrorAction SilentlyContinue | Stop-Process -Force
   New-Item -ItemType Directory -Force $mods | Out-Null
   Get-ChildItem $mods -Filter "controlify*.jar" | Remove-Item
   Get-ChildItem $mods -Filter "yet_another_config_lib*.jar" | Remove-Item
@@ -211,6 +244,13 @@
   $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'
   [Net.ServicePointManager]::SecurityProtocol = 'Tls12'
   $mods = "$env:APPDATA\.minecraft\mods"
+  $jeu = Get-Process javaw -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle -like "Minecraft*" }
+  if ($jeu) {
+    $jeu | ForEach-Object { [void]$_.CloseMainWindow() }
+    $jeu | Wait-Process -Timeout 60 -ErrorAction SilentlyContinue
+    $jeu | Where-Object { -not $_.HasExited } | Stop-Process -Force
+  }
+  Get-Process MinecraftLauncher, Minecraft -ErrorAction SilentlyContinue | Stop-Process -Force
   New-Item -ItemType Directory -Force $mods | Out-Null
   Get-ChildItem $mods -Filter "xaerominimap*.jar" | Remove-Item
   Invoke-WebRequest -UseBasicParsing "https://cdn.modrinth.com/data/1bokaNcj/versions/irjR7dHk/xaerominimap-neoforge-1.21.1-26.6.0.jar" -OutFile "$mods\xaerominimap-26.6.0.jar"
