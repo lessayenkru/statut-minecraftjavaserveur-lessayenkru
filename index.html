@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Les Sayenkru – Serveurs Minecraft</title>
-<meta name="description" content="Choisis ton serveur Minecraft Les Sayenkru : Bedrock ou Java.">
+<title>Les Sayenkru – Serveur Java</title>
+<meta name="description" content="Statut et guide de connexion du serveur Minecraft Java Les Sayenkru.">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
@@ -80,168 +80,264 @@
   }
   .pied { color: #666; font-size: .75rem; margin-top: 20px; text-align: center; }
 
-  /* ===== Switch : nouvelle méthode / ancienne barrée ===== */
-  .nouvelle-methode h3 { margin: 4px 0 8px; font-size: 1.05rem; color: #8fd16a; }
-  .nouvelle-methode video, .nouvelle-methode img {
-    display: block; width: 100%; margin: 8px 0 12px; border: 3px solid #000; background: #000;
-  }
-  .separateur { color: #666; text-align: center; letter-spacing: -1px; overflow: hidden; white-space: nowrap; }
-  .bandeau-obsolete {
-    display: inline-block; background: var(--rouge); color: #fff; font-weight: 700;
-    padding: 4px 10px; border: 2px solid #000; margin: 14px 0 8px;
-  }
-  .ancienne-methode { text-decoration: line-through; opacity: .45; }
-  .ancienne-methode code { color: #999; }
-
-  /* ===== Accueil : deux gros blocs ===== */
-  body { align-items: center; overflow-x: hidden; }
-  .carte { max-width: 720px; }
-  .choix { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
-  .tuile { animation: chute .6s cubic-bezier(.3,0,.5,1) both; }
-  .tuile:nth-child(2) { animation-delay: .15s; }
-  @keyframes chute {
-    0% { transform: translateY(-110vh); } 70% { transform: translateY(0); }
-    82% { transform: translateY(-14px); } 100% { transform: translateY(0); }
-  }
-  .serveur {
-    --fond: #3c8527; --ombre: #2a641c; --clair: #5aa83f;
-    position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-    aspect-ratio: 1; padding: 14px; text-align: center; color: #fff; text-decoration: none;
-    background: var(--fond); border: 4px solid #000;
-    box-shadow: inset -10px -10px 0 var(--ombre), inset 10px 10px 0 var(--clair), 0 8px 0 #000;
-    transition: transform .15s, box-shadow .15s;
-  }
-  #java { --fond: #9a5b1e; --ombre: #6b3d10; --clair: #bd7630; }
-  .serveur:hover, .serveur:focus-visible {
-    transform: translateY(-8px);
-    box-shadow: inset -10px -10px 0 var(--ombre), inset 10px 10px 0 var(--clair), 0 16px 0 #000;
-  }
-  .serveur:focus-visible { outline: 4px solid #fff; outline-offset: 3px; }
-  .serveur:active { transform: translateY(6px); box-shadow: inset -10px -10px 0 var(--ombre), inset 10px 10px 0 var(--clair), 0 2px 0 #000; }
-  .serveur svg { width: 38%; height: auto; margin-bottom: 8px; }
-  .serveur:hover svg, .serveur:focus-visible svg { animation: saute .5s steps(4) infinite alternate; }
-  @keyframes saute { to { transform: translateY(-10px); } }
-  .serveur h2 { margin: 0; font-size: clamp(1.3rem, 5vw, 1.9rem); letter-spacing: 1px; text-shadow: 3px 3px 0 rgba(0,0,0,.45); }
-  .serveur .pour { margin: 0; font-size: .92rem; line-height: 1.35; }
-  .serveur .etat { margin: 8px 0 0; padding: 4px 10px; font-size: .85rem; font-weight: 700; background: #111; border: 2px solid #000; }
-
-  /* Au clic : l'autre bloc tombe, celui choisi grandit et remplit l'écran */
-  .part .tuile { animation: none; }
-  .part .serveur { pointer-events: none; }
-  .part .tuile:not(.choisie) { transform: translateY(110vh) rotate(14deg); opacity: 0; transition: transform .5s ease-in, opacity .5s; }
-  .part .choisie .serveur { animation: secoue .35s steps(6); }
-  @keyframes secoue { 20% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } 80% { transform: rotate(-2deg); } }
-  #voile {
-    position: fixed; z-index: 10; display: flex; align-items: center; justify-content: center;
-    font-size: 1.4rem; font-weight: 800; text-align: center; visibility: hidden;
-  }
-  #voile.grandit { visibility: visible; transition: all .45s cubic-bezier(.5,0,.2,1); }
-  #voile span { opacity: 0; transition: opacity .2s .25s; }
-  #voile.plein span { opacity: 1; }
-
-  @media (max-width: 480px) {
-    .carte { padding: 24px 16px; }
-    .choix { grid-template-columns: 1fr; gap: 22px; max-width: 270px; margin-inline: auto; }
-  }
-  @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+  .bloc a { color: #8ea1e1; }
+  .commande{background:#111;color:#cfe8bd;border:2px solid #000;padding:12px;margin:10px 0;max-height:190px;overflow:auto;text-align:left;
+  font:.78rem/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre}
+  details{margin-top:14px} summary{cursor:pointer;font-weight:700;color:#8fd16a;padding:6px 0}
 </style>
 </head>
 <body>
 <main class="carte">
   <div class="haut">
-    <h1>Les Sayenkru</h1>
-    <p class="sous-titre">Tu joues sur quelle version de Minecraft&nbsp;?</p>
+    <h1 id="nom">Les Sayenkru</h1>
+    <p class="sous-titre">Serveur Minecraft Java (PC)</p>
 
-    <div class="choix" id="choix">
-      <div class="tuile"><a class="serveur" id="bedrock" href="#">
-        <svg viewBox="0 0 16 12" shape-rendering="crispEdges" aria-hidden="true">
-          <path fill="#000" d="M3 1h10v1h2v2h1v7h-4v-2h-1v-1H5v1H4v2H0V4h1V2h2z"/>
-          <path fill="#eee" d="M3 2h10v1h1v2h1v5h-2V8h-1V7H4v1H3v2H1V5h1V3h1z"/>
-          <path fill="#333" d="M4 3h1v1h1v1H5v1H4V5H3V4h1z"/>
-          <path fill="#e53935" d="M11 3h1v1h-1z"/><path fill="#4caf50" d="M11 5h1v1h-1z"/>
-          <path fill="#ffa726" d="M12 4h1v1h-1z"/><path fill="#3f8ae0" d="M10 4h1v1h-1z"/>
-        </svg>
-        <h2>Bedrock</h2>
-        <p class="pour">Switch, console, téléphone, Windows</p>
-        <p class="etat">Vérification…</p>
-      </a></div>
-      <div class="tuile"><a class="serveur" id="java" href="#">
-        <svg viewBox="0 0 16 12" shape-rendering="crispEdges" aria-hidden="true">
-          <path fill="#000" d="M1 0h14v9h-5v1h2v2H4v-2h2V9H1z"/>
-          <path fill="#eee" d="M2 1h12v7H2zM7 8h2v2h2v1H5v-1h2z"/>
-          <path fill="#1b1b1b" d="M3 2h10v5H3z"/>
-          <path fill="#8fd16a" d="M4 3h1v1h1v1H5v1H4V5h1V4H4zM7 5h3v1H7z"/>
-        </svg>
-        <h2>Java</h2>
-        <p class="pour">PC uniquement, avec des mods</p>
-        <p class="etat">Vérification…</p>
-      </a></div>
+    <div class="voyant" id="voyant"></div>
+    <p class="etat" id="etat">Vérification…</p>
+    <p class="maj" id="maj"></p>
+
+    <button class="principal" id="btnAide">Comment se connecter au serveur ?</button>
+    <a class="secondaire" id="lienMembres" href="#">Déjà membre ? Espace membres</a>
+    <a class="secondaire" id="lienAccueil" href="#">Bedrock ou Java ? Changer de serveur</a>
+  </div>
+
+  <section id="aide">
+
+    <div class="bloc">
+      <h2>1. Demander l'accès sur Discord</h2>
+      <p>Pour des raisons de sécurité, l'adresse du serveur n'est pas publique. Seuls ceux qui donnent leur pseudo peuvent rejoindre.</p>
+      <ol>
+        <li>Va sur le Discord <strong>Les Sayenkru</strong>, dans le salon <strong>#minecraft-server</strong>.</li>
+        <li><strong>Sur ordinateur :</strong> clique sur l'icône <strong>Fils</strong> en haut à droite, puis sur <strong>Créer</strong>.<br>
+            <strong>Sur téléphone :</strong> appuie sur <strong>Créer un fil</strong>.</li>
+        <li>Donne un <strong>titre</strong> au fil (obligatoire) et laisse <strong>Fil privé</strong> coché.</li>
+        <li>Écris : <span class="mention">@Trunks</span> ou <span class="mention">@Chef</span> suivi de <strong>« Java »</strong> et de ton <strong>pseudo Minecraft Java</strong>.<br>
+            <span class="note">Sur téléphone, mentionne plutôt @Trunks : les mentions de rôle marchent mal. La mention doit s'afficher en couleur.</span></li>
+        <li>Envoie (touche Entrée, ou la flèche en bas à droite sur téléphone).</li>
+      </ol>
+      <p class="note" style="margin-top:8px">Ton pseudo Java n'est pas forcément le même que ton pseudo Xbox : il s'affiche dans le launcher Minecraft.</p>
+      <p class="note">Déjà membre sur Bedrock ? Pas besoin de Discord : fais ta demande dans l'espace membres, bouton <strong>Serveur Java (PC)</strong>.</p>
+      <a class="discord" id="lienDiscord" target="_blank" rel="noopener">Rejoindre le Discord</a>
     </div>
 
-    <a class="secondaire" id="lienMembres" href="#">Déjà membre ? Espace membres</a>
-  </div>
+    <div class="bloc">
+      <h2>2. Installer NeoForge et les mods</h2>
+      <p class="note">Il faut Minecraft Java Edition sur un PC Windows. À faire <strong>une seule fois</strong> : la commande installe Java 21, NeoForge et les mods obligatoires.</p>
+      <ol>
+        <li>Lance Minecraft Java une fois si tu ne l'as jamais fait, puis <strong>ferme le jeu et le launcher</strong>.</li>
+        <li>Clique sur <strong>Copier la commande</strong> :
+          <button class="secondaire" type="button" id="copierCmd" data-copie="cmd">Copier la commande</button>
+          <pre class="commande" id="cmd" tabindex="0">&amp; {
+  $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'
+  [Net.ServicePointManager]::SecurityProtocol = 'Tls12'
+  $mc = "$env:APPDATA\.minecraft"; $mods = "$mc\mods"
+  if (-not (Test-Path "$mc\launcher_profiles*.json")) { throw "Lance Minecraft Java une fois, ferme-le, puis recolle la commande." }
+  $jeu = Get-Process javaw -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle -like "Minecraft*" }
+  if ($jeu) {
+    $jeu | ForEach-Object { [void]$_.CloseMainWindow() }
+    $jeu | Wait-Process -Timeout 60 -ErrorAction SilentlyContinue
+    $jeu | Where-Object { -not $_.HasExited } | Stop-Process -Force
+  }
+  Get-Process MinecraftLauncher, Minecraft -ErrorAction SilentlyContinue | Stop-Process -Force
+
+  Write-Host "1/3 Java 21" -ForegroundColor Green
+  $ou = "$env:ProgramFiles\Eclipse Adoptium\*21*\bin\java.exe", "$env:ProgramFiles\Java\*21*\bin\java.exe"
+  $java = Get-ChildItem $ou -ErrorAction SilentlyContinue | Select-Object -First 1
+  if (-not $java) {
+    winget install --id EclipseAdoptium.Temurin.21.JRE -e
+    $java = Get-ChildItem $ou -ErrorAction SilentlyContinue | Select-Object -First 1
+  }
+  if (-not $java) { throw "Java 21 n'est pas installe." }
+
+  Write-Host "2/3 NeoForge 21.1.264" -ForegroundColor Green
+  Push-Location $env:TEMP
+  Invoke-WebRequest -UseBasicParsing "https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.264/neoforge-21.1.264-installer.jar" -OutFile neoforge.jar
+  &amp; $java.FullName -jar neoforge.jar --install-client $mc
+  $code = $LASTEXITCODE; Pop-Location
+  if ($code -ne 0) { throw "NeoForge ne s'est pas installe." }
+
+  Write-Host "3/3 Mods" -ForegroundColor Green
+  New-Item -ItemType Directory -Force $mods | Out-Null
+  Remove-Item "$mods\*SecurityCraft*.jar", "$mods\animalx*.jar", "$mods\powadmingui*.jar" -ErrorAction SilentlyContinue
+  Invoke-WebRequest -UseBasicParsing "https://cdn.modrinth.com/data/v8jzRtAt/versions/X9nq0PvS/%5B1.21.1%5D%20SecurityCraft%20v1.10.2.1.jar" -OutFile "$mods\SecurityCraft-1.10.2.1.jar"
+  Invoke-WebRequest -UseBasicParsing "https://cdn.modrinth.com/data/E6PtBqtC/versions/hHrXCC33/animalx_cats-1.0.1%2Bneoforge-1.21.1.jar" -OutFile "$mods\animalx_cats-1.0.1.jar"
+  Invoke-WebRequest -UseBasicParsing "https://mediafilez.forgecdn.net/files/7298/63/powadmingui-1.0.0.jar" -OutFile "$mods\powadmingui-1.0.0.jar"
+  if (Get-ChildItem "$mods\SecurityCraft*.jar", "$mods\animalx*.jar", "$mods\powadmingui*.jar" | Where-Object { $_.Length -lt 10000 }) { throw "Un mod est mal telecharge : recolle la commande." }
+
+  Write-Host "Termine ! Mods installes :" -ForegroundColor Green
+  Get-ChildItem "$mods\*.jar" | ForEach-Object { "  " + $_.Name }
+  Write-Host "Ouvre le launcher et choisis NeoForge a gauche du bouton Jouer." -ForegroundColor Green
+}</pre></li>
+        <li>Clic droit sur le bouton <strong>Démarrer</strong> → <strong>Terminal</strong> (ou <strong>Windows PowerShell</strong>).</li>
+        <li>Colle avec <strong>Ctrl + V</strong>, puis appuie sur <strong>Entrée</strong>. Si Windows te demande une autorisation pour installer Java, accepte.</li>
+        <li>Attends le message vert <strong>« Termine ! »</strong>.</li>
+      </ol>
+      <p class="note">Facultatif : <a href="https://www.curseforge.com/minecraft/mc-mods/weather-glass/download/10608877" target="_blank" rel="noopener">Weather Glass</a> (pluie et givre sur les vitres), à mettre dans le dossier <code>%APPDATA%\.minecraft\mods</code>.</p>
+      <details><summary>Je préfère le faire à la main</summary>
+      <ol>
+        <li>Dans le launcher, lance la version <strong>1.21.1</strong> une fois, puis ferme le jeu.</li>
+        <li>Télécharge <a href="https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.264/neoforge-21.1.264-installer.jar" target="_blank" rel="noopener">NeoForge 21.1.264</a>, ferme le launcher, ouvre le fichier et choisis <strong>Install client</strong> (il faut Java 21).</li>
+        <li>Clique pour télécharger les mods (déjà dans la bonne version) :
+          <ul>
+            <li><a href="https://cdn.modrinth.com/data/v8jzRtAt/versions/X9nq0PvS/%5B1.21.1%5D%20SecurityCraft%20v1.10.2.1.jar" target="_blank" rel="noopener">SecurityCraft</a> : coffres à code (<strong>obligatoire</strong>)</li>
+            <li><a href="https://cdn.modrinth.com/data/E6PtBqtC/versions/hHrXCC33/animalx_cats-1.0.1%2Bneoforge-1.21.1.jar" target="_blank" rel="noopener">AnimalX: Realistic Cats</a> : chats réalistes (<strong>obligatoire</strong>)</li>
+            <li><a href="https://www.curseforge.com/minecraft/mc-mods/pow-admin-gui/download/7298063" target="_blank" rel="noopener">Pow Admin GUI</a> : outil de l'admin (<strong>obligatoire</strong> pour entrer, même si tu ne t'en sers pas)</li>
+            <li><a href="https://www.curseforge.com/minecraft/mc-mods/weather-glass/download/10608877" target="_blank" rel="noopener">Weather Glass</a> : pluie et givre sur les vitres (facultatif)</li>
+          </ul></li>
+        <li>Appuie sur <strong>Windows + R</strong>, tape <code>%APPDATA%\.minecraft</code> et valide.</li>
+        <li>Mets les fichiers dans le dossier <code>mods</code> (crée-le s'il n'existe pas).</li>
+      </ol>
+      </details>
+    </div>
+
+    <div class="bloc important">
+      <h2>⚠️ À chaque installation de mod</h2>
+      <p><strong>Le jeu et le launcher Minecraft doivent être fermés</strong>, sinon le mod peut ne pas être pris en compte. Cette commande ferme les deux, même en arrière-plan. Ta partie est sauvegardée avant.</p>
+      <button class="secondaire" type="button" id="copierFermer" data-copie="cmdf">Copier la commande</button>
+      <pre class="commande" id="cmdf" tabindex="0">&amp; {
+  $jeu = Get-Process javaw -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle -like "Minecraft*" }
+  if ($jeu) {
+    $jeu | ForEach-Object { [void]$_.CloseMainWindow() }
+    $jeu | Wait-Process -Timeout 60 -ErrorAction SilentlyContinue
+    $jeu | Where-Object { -not $_.HasExited } | Stop-Process -Force
+  }
+  Get-Process MinecraftLauncher, Minecraft -ErrorAction SilentlyContinue | Stop-Process -Force
+  Write-Host "Minecraft et le launcher sont fermes." -ForegroundColor Green
+}</pre>
+      <p class="note">Les commandes d'installation de cette page le font déjà toutes seules. Utilise celle-ci quand tu ajoutes un mod à la main, comme Weather Glass.</p>
+    </div>
+
+    <div class="bloc">
+      <h2>🎮 Jouer à la manette (facultatif)</h2>
+      <p>Le mod <strong>Controlify</strong> ajoute les manettes Xbox, PlayStation et Switch à Minecraft Java. Il s'installe seulement sur ton PC.</p>
+      <ol>
+        <li>Fais d'abord l'étape 2, puis ferme le jeu.</li>
+        <li>Copie cette commande et colle-la dans PowerShell, comme à l'étape 2 :
+          <button class="secondaire" type="button" id="copierManette" data-copie="cmdm">Copier la commande</button>
+          <pre class="commande" id="cmdm" tabindex="0">&amp; {
+  $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'
+  [Net.ServicePointManager]::SecurityProtocol = 'Tls12'
+  $mods = "$env:APPDATA\.minecraft\mods"
+  $jeu = Get-Process javaw -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle -like "Minecraft*" }
+  if ($jeu) {
+    $jeu | ForEach-Object { [void]$_.CloseMainWindow() }
+    $jeu | Wait-Process -Timeout 60 -ErrorAction SilentlyContinue
+    $jeu | Where-Object { -not $_.HasExited } | Stop-Process -Force
+  }
+  Get-Process MinecraftLauncher, Minecraft -ErrorAction SilentlyContinue | Stop-Process -Force
+  New-Item -ItemType Directory -Force $mods | Out-Null
+  Get-ChildItem $mods -Filter "controlify*.jar" | Remove-Item
+  Get-ChildItem $mods -Filter "yet_another_config_lib*.jar" | Remove-Item
+  Invoke-WebRequest -UseBasicParsing "https://cdn.modrinth.com/data/DOUdJVEm/versions/RqsNKKLK/controlify-3.0.1%2Blts%2B1.21.1-neoforge.jar" -OutFile "$mods\controlify-3.0.1.jar"
+  Invoke-WebRequest -UseBasicParsing "https://cdn.modrinth.com/data/1eAoo2KR/versions/7TVdVtxF/yet_another_config_lib_v3-3.8.2%2B1.21.1-neoforge.jar" -OutFile "$mods\yet_another_config_lib-3.8.2.jar"
+  Write-Host "Termine ! Branche ta manette, puis lance NeoForge." -ForegroundColor Green
+}</pre></li>
+        <li>Branche ta manette <strong>avant</strong> de lancer le jeu.</li>
+      </ol>
+    </div>
+
+    <div class="bloc">
+      <h2>🗺️ Mini-carte et coordonnées (facultatif)</h2>
+      <p>Le mod <strong>Xaero's Minimap</strong> affiche une mini-carte et tes coordonnées en permanence. Il s'installe seulement sur ton PC. Ferme le jeu, puis colle cette commande dans PowerShell, comme à l'étape 2 :</p>
+      <button class="secondaire" type="button" id="copierCarte" data-copie="cmdc">Copier la commande</button>
+      <pre class="commande" id="cmdc" tabindex="0">&amp; {
+  $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'
+  [Net.ServicePointManager]::SecurityProtocol = 'Tls12'
+  $mods = "$env:APPDATA\.minecraft\mods"
+  $jeu = Get-Process javaw -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle -like "Minecraft*" }
+  if ($jeu) {
+    $jeu | ForEach-Object { [void]$_.CloseMainWindow() }
+    $jeu | Wait-Process -Timeout 60 -ErrorAction SilentlyContinue
+    $jeu | Where-Object { -not $_.HasExited } | Stop-Process -Force
+  }
+  Get-Process MinecraftLauncher, Minecraft -ErrorAction SilentlyContinue | Stop-Process -Force
+  New-Item -ItemType Directory -Force $mods | Out-Null
+  Get-ChildItem $mods -Filter "xaerominimap*.jar" | Remove-Item
+  Invoke-WebRequest -UseBasicParsing "https://cdn.modrinth.com/data/1bokaNcj/versions/irjR7dHk/xaerominimap-neoforge-1.21.1-26.6.0.jar" -OutFile "$mods\xaerominimap-26.6.0.jar"
+  Write-Host "Termine ! Lance NeoForge pour voir la mini-carte." -ForegroundColor Green
+}</pre>
+      <p class="note">Sans mod : la touche <strong>F3</strong> affiche tes coordonnées, à la ligne <code>XYZ</code>.</p>
+    </div>
+
+    <div class="bloc">
+      <h2>3. Rejoindre le serveur</h2>
+      <ol>
+        <li>Connecte-toi à l'espace membres en choisissant <strong>Java</strong> et copie l'adresse du serveur.</li>
+        <li>Dans le launcher, ouvre le menu à gauche du bouton <strong>Jouer</strong>, choisis <strong>NeoForge</strong>, puis lance. Il n'y est pas ? Onglet <strong>Configurations</strong> → coche <strong>Moddées</strong>.</li>
+        <li><strong>Multijoueur</strong> → <strong>Ajouter un serveur</strong> → colle l'adresse → <strong>Terminé</strong>.</li>
+      </ol>
+      <p class="note" style="margin-top:8px"><strong>« Client incompatible »</strong> : tu n'as pas choisi NeoForge. <strong>« Not whitelisted »</strong> : ton pseudo n'est pas encore validé, attends 5 minutes après la validation.</p>
+      <p class="note">Un autre souci ? Envoie une capture de l'erreur sur le Discord.</p>
+    </div>
+
+    <div class="bloc important">
+      <h2>Règles du serveur</h2>
+      <ul>
+        <li>En rejoignant le serveur, tu t'engages à respecter les règles.</li>
+        <li>Respecte les constructions des autres et <strong>ne prends aucun objet</strong> qui ne t'appartient pas.</li>
+        <li>Le non-respect des consignes (message dans le mauvais salon, pas de mention, propos inappropriés ou insultants) peut entraîner des sanctions.</li>
+      </ul>
+    </div>
+
+  </section>
+
 </main>
-<div id="voile" aria-hidden="true"><span></span></div>
 
 <script>
 /* ================= CONFIG ================= */
 const CONFIG = {
-  membres: "https://accounts.status-serverbedrockminecraft-lessayenkru.rtech-tresbell.fr/",
-  serveurs: {
-    bedrock: { lien: "https://status-serverbedrockminecraft-lessayenkru.rtech-tresbell.fr/", badgeJson: "https://healthchecks.io/badge/eed5a0e5-ef01-44a2-9a3c-db3472/76YP8gMK-2.json" },
-    java: { lien: "https://status-serverjavaminecraft-lessayenkru.rtech-tresbell.fr/", badgeJson: "https://accounts.status-serverbedrockminecraft-lessayenkru.rtech-tresbell.fr/api/statut/java" },
-  },
+  nom: "Les Sayenkru",
+  // Statut du serveur Java, donné par l'espace membres
+  statut: "https://accounts.status-serverbedrockminecraft-lessayenkru.rtech-tresbell.fr/api/statut/java",
+  // Lien d'invitation Discord (optionnel). Laisse "" pour masquer le bouton.
+  discord: "",
+  // Adresse de l'espace membres (le Worker Cloudflare)
+  membres: "https://accounts.status-serverbedrockminecraft-lessayenkru.rtech-tresbell.fr/?edition=java",
+  // Page de choix Bedrock / Java
+  accueil: "https://status-serverminecraft-lessayenkru.rtech-tresbell.fr/",
 };
 /* ========================================== */
 
-const TEXTES = { absent: "🛠️ En préparation", up: "🟢 En ligne", late: "🟠 En retard", down: "🔴 Hors ligne" };
+const $ = id => document.getElementById(id);
+$("nom").textContent = CONFIG.nom;
+document.title = CONFIG.nom + " – Serveur Java";
+if (CONFIG.discord) { $("lienDiscord").href = CONFIG.discord; $("lienDiscord").style.display = "block"; }
 
-async function verifier(id, s) {
-  const carte = document.getElementById(id);
-  let etat = "", texte = "🛠️ En préparation";
-  if (s.badgeJson) {
-    try { etat = (await (await fetch(s.badgeJson + "?t=" + Date.now(), { cache: "no-store" })).json()).status; } catch {}
-    texte = TEXTES[etat] || "❔ Statut inconnu";
-  }
-  carte.querySelector(".etat").textContent = texte;
+const TEXTES = {
+  up:   "🟢 En ligne",
+  late: "🟠 En retard (peut-être en redémarrage)",
+  down: "🔴 Hors ligne",
+};
+
+function heure() {
+  return "Vérifié à " + new Date().toLocaleTimeString("fr-FR", {hour:"2-digit", minute:"2-digit"});
 }
 
-document.getElementById("lienMembres").href = CONFIG.membres;
-const serveurs = Object.entries(CONFIG.serveurs);
-for (const [id, s] of serveurs) document.getElementById(id).href = s.lien;
-const toutVerifier = () => serveurs.forEach(([id, s]) => verifier(id, s));
-toutVerifier();
-setInterval(toutVerifier, 60000);
+async function verifier() {
+  let d = {};
+  try { d = await (await fetch(CONFIG.statut + "?t=" + Date.now(), { cache: "no-store" })).json(); } catch {}
+  $("voyant").className = "voyant " + (TEXTES[d.status] ? d.status : "");
+  $("etat").textContent = d.status === "absent" ? "🛠️ En préparation"
+    : (TEXTES[d.status] || "❔ Statut inconnu") + (d.status === "up" ? " · " + d.joueurs + "/" + d.max + " joueurs" : "");
+  $("maj").textContent = heure();
+}
 
-/* ---------- Animation au clic, puis redirection ---------- */
-const choix = document.getElementById("choix"), voile = document.getElementById("voile");
-const calme = matchMedia("(prefers-reduced-motion: reduce)");
-
-choix.addEventListener("click", e => {
-  const bloc = e.target.closest(".serveur");
-  // Ctrl+clic, Maj+clic… : on laisse le navigateur ouvrir un onglet normalement
-  if (!bloc || calme.matches || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-  e.preventDefault();
-  if (choix.classList.contains("part")) return;
-  bloc.parentElement.classList.add("choisie");
-  choix.classList.add("part");
-  setTimeout(() => {
-    const r = bloc.getBoundingClientRect();
-    voile.firstElementChild.textContent = "Direction " + bloc.querySelector("h2").textContent + "…";
-    voile.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;background:${getComputedStyle(bloc).backgroundColor}`;
-    voile.getBoundingClientRect();   // point de départ de l'animation
-    voile.className = "grandit plein";
-    Object.assign(voile.style, { left: 0, top: 0, width: "100vw", height: "100vh" });
-  }, 350);
-  setTimeout(() => { location.href = bloc.href; }, 950);
+$("btnAide").addEventListener("click", () => {
+  const ouvert = $("aide").classList.toggle("ouvert");
+  $("btnAide").textContent = ouvert ? "Masquer les explications" : "Comment se connecter au serveur ?";
+  if (ouvert) $("aide").scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
-// Retour arrière : on remet les blocs en place
-addEventListener("pageshow", () => {
-  choix.classList.remove("part");
-  choix.querySelectorAll(".choisie").forEach(x => x.classList.remove("choisie"));
-  voile.className = ""; voile.style.cssText = "";
-});
+$("lienMembres").href = CONFIG.membres;
+$("lienAccueil").href = CONFIG.accueil;
+
+document.querySelectorAll("[data-copie]").forEach(b=>b.addEventListener("click",async()=>{const c=$(b.dataset.copie);
+  try{await navigator.clipboard.writeText(c.textContent);b.textContent="Commande copiée ✔";}
+  catch{getSelection().selectAllChildren(c);b.textContent="Fais Ctrl+C pour copier";}
+  setTimeout(()=>b.textContent="Copier la commande",3000);}));
+
+verifier();
+setInterval(verifier, 60000);
 </script>
 </body>
 </html>
