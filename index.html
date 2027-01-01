@@ -158,11 +158,14 @@
 
   Write-Host "3/3 Mods" -ForegroundColor Green
   New-Item -ItemType Directory -Force $mods | Out-Null
-  Remove-Item "$mods\*SecurityCraft*.jar", "$mods\animalx*.jar", "$mods\powadmingui*.jar" -ErrorAction SilentlyContinue
+  Remove-Item "$mods\*SecurityCraft*.jar", "$mods\animalx*.jar", "$mods\powadmingui*.jar", "$mods\GlitchCore*.jar", "$mods\SereneSeasons*.jar", "$mods\copperagebackport*.jar" -ErrorAction SilentlyContinue
   Invoke-WebRequest -UseBasicParsing "https://cdn.modrinth.com/data/v8jzRtAt/versions/X9nq0PvS/%5B1.21.1%5D%20SecurityCraft%20v1.10.2.1.jar" -OutFile "$mods\SecurityCraft-1.10.2.1.jar"
   Invoke-WebRequest -UseBasicParsing "https://cdn.modrinth.com/data/E6PtBqtC/versions/hHrXCC33/animalx_cats-1.0.1%2Bneoforge-1.21.1.jar" -OutFile "$mods\animalx_cats-1.0.1.jar"
   Invoke-WebRequest -UseBasicParsing "https://mediafilez.forgecdn.net/files/7298/63/powadmingui-1.0.0.jar" -OutFile "$mods\powadmingui-1.0.0.jar"
-  if (Get-ChildItem "$mods\SecurityCraft*.jar", "$mods\animalx*.jar", "$mods\powadmingui*.jar" | Where-Object { $_.Length -lt 10000 }) { throw "Un mod est mal telecharge : recolle la commande." }
+  Invoke-WebRequest -UseBasicParsing "https://cdn.modrinth.com/data/s3dmwKy5/versions/S2TfWrZR/GlitchCore-neoforge-1.21.1-2.1.0.2.jar" -OutFile "$mods\GlitchCore-2.1.0.2.jar"
+  Invoke-WebRequest -UseBasicParsing "https://cdn.modrinth.com/data/e0bNACJD/versions/pHEgQQUE/SereneSeasons-neoforge-1.21.1-10.1.0.9.jar" -OutFile "$mods\SereneSeasons-10.1.0.9.jar"
+  Invoke-WebRequest -UseBasicParsing "https://cdn.modrinth.com/data/a1llHwl4/versions/ZyjDScTQ/copperagebackport-neoforge-1.21.1-0.1.5.1-pre.jar" -OutFile "$mods\copperagebackport-0.1.5.1.jar"
+  if (Get-ChildItem "$mods\SecurityCraft*.jar", "$mods\animalx*.jar", "$mods\powadmingui*.jar", "$mods\GlitchCore*.jar", "$mods\SereneSeasons*.jar", "$mods\copperagebackport*.jar" | Where-Object { $_.Length -lt 10000 }) { throw "Un mod est mal telecharge : recolle la commande." }
 
   Write-Host "Termine ! Mods installes :" -ForegroundColor Green
   Get-ChildItem "$mods\*.jar" | ForEach-Object { "  " + $_.Name }
@@ -182,6 +185,8 @@
             <li><a href="https://cdn.modrinth.com/data/v8jzRtAt/versions/X9nq0PvS/%5B1.21.1%5D%20SecurityCraft%20v1.10.2.1.jar" target="_blank" rel="noopener">SecurityCraft</a> : coffres à code (<strong>obligatoire</strong>)</li>
             <li><a href="https://cdn.modrinth.com/data/E6PtBqtC/versions/hHrXCC33/animalx_cats-1.0.1%2Bneoforge-1.21.1.jar" target="_blank" rel="noopener">AnimalX: Realistic Cats</a> : chats réalistes (<strong>obligatoire</strong>)</li>
             <li><a href="https://www.curseforge.com/minecraft/mc-mods/pow-admin-gui/download/7298063" target="_blank" rel="noopener">Pow Admin GUI</a> : outil de l'admin (<strong>obligatoire</strong> pour entrer, même si tu ne t'en sers pas)</li>
+            <li><a href="https://cdn.modrinth.com/data/e0bNACJD/versions/pHEgQQUE/SereneSeasons-neoforge-1.21.1-10.1.0.9.jar">Serene Seasons</a> et <a href="https://cdn.modrinth.com/data/s3dmwKy5/versions/S2TfWrZR/GlitchCore-neoforge-1.21.1-2.1.0.2.jar">GlitchCore</a> : les saisons (<strong>obligatoires</strong>, les deux)</li>
+            <li><a href="https://cdn.modrinth.com/data/a1llHwl4/versions/ZyjDScTQ/copperagebackport-neoforge-1.21.1-0.1.5.1-pre.jar">Copper Age Backport</a> : armure, outils, coffres et golem en cuivre (<strong>obligatoire</strong>)</li>
             <li><a href="https://www.curseforge.com/minecraft/mc-mods/weather-glass/download/10608877" target="_blank" rel="noopener">Weather Glass</a> : pluie et givre sur les vitres (facultatif)</li>
           </ul></li>
         <li>Appuie sur <strong>Windows + R</strong>, tape <code>%APPDATA%\.minecraft</code> et valide.</li>
@@ -257,6 +262,39 @@
   Write-Host "Termine ! Lance NeoForge pour voir la mini-carte." -ForegroundColor Green
 }</pre>
       <p class="note">Sans mod : la touche <strong>F3</strong> affiche tes coordonnées, à la ligne <code>XYZ</code>.</p>
+    </div>
+
+    <div class="bloc">
+      <h2>✨ Rendre le jeu plus beau (facultatif)</h2>
+      <p>Cette commande installe les quatre d'un coup, seulement sur ton PC. Colle-la dans PowerShell, comme à l'étape 2 :</p>
+      <ul>
+        <li><strong>Sodium</strong> : plus d'images par seconde</li>
+        <li><strong>Iris</strong> : permet d'utiliser les shaders</li>
+        <li><strong>Complementary Reimagined</strong> : le shader : ombres, lumière et eau plus réalistes</li>
+        <li><strong>Particle Rain</strong> : pluie, neige et vent plus réalistes</li>
+      </ul>
+      <button class="secondaire" type="button" id="copierVisuels" data-copie="cmdv">Copier la commande</button>
+      <pre class="commande" id="cmdv" tabindex="0">&amp; {
+  $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'
+  [Net.ServicePointManager]::SecurityProtocol = 'Tls12'
+  $mc = "$env:APPDATA\.minecraft"
+  $jeu = Get-Process javaw -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle -like "Minecraft*" }
+  if ($jeu) {
+    $jeu | ForEach-Object { [void]$_.CloseMainWindow() }
+    $jeu | Wait-Process -Timeout 60 -ErrorAction SilentlyContinue
+    $jeu | Where-Object { -not $_.HasExited } | Stop-Process -Force
+  }
+  Get-Process MinecraftLauncher, Minecraft -ErrorAction SilentlyContinue | Stop-Process -Force
+  New-Item -ItemType Directory -Force "$mc\mods", "$mc\shaderpacks" | Out-Null
+  Get-ChildItem "$mc\mods\*" -Include "sodium-*.jar", "iris-*.jar", "particlerain*.jar" | Remove-Item
+  Invoke-WebRequest -UseBasicParsing "https://cdn.modrinth.com/data/AANobbMI/versions/uMOpc5uV/sodium-neoforge-0.8.13%2Bmc1.21.1.jar" -OutFile "$mc\mods\sodium-0.8.13.jar"
+  Invoke-WebRequest -UseBasicParsing "https://cdn.modrinth.com/data/YL57xq9U/versions/KduFYu4t/iris-neoforge-1.8.14-beta.1%2Bmc1.21.1.jar" -OutFile "$mc\mods\iris-1.8.14.jar"
+  Invoke-WebRequest -UseBasicParsing "https://cdn.modrinth.com/data/nrikgvxm/versions/fUkofi3G/particlerain-4.0.5%2B1.21.1-neoforge.jar" -OutFile "$mc\mods\particlerain-4.0.5.jar"
+  Invoke-WebRequest -UseBasicParsing "https://cdn.modrinth.com/data/HVnmMxH1/versions/fokAwHpM/ComplementaryReimagined_r5.10.1.zip" -OutFile "$mc\shaderpacks\ComplementaryReimagined_r5.10.1.zip"
+  Write-Host "Termine ! Lance NeoForge, puis active le shader dans Options, Graphismes." -ForegroundColor Green
+}</pre>
+      <p><strong>Pour activer le shader :</strong> en jeu, Options → Graphismes → Packs de shaders, choisis Complementary, puis applique. La touche <strong>K</strong> l'allume et l'éteint.</p>
+      <p class="note">Il faut une assez bonne carte graphique. Si ça rame, éteins le shader avec K et garde Sodium.</p>
     </div>
 
     <div class="bloc">
