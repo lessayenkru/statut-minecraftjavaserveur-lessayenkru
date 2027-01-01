@@ -81,6 +81,9 @@
   .pied { color: #666; font-size: .75rem; margin-top: 20px; text-align: center; }
 
   .bloc a { color: #8ea1e1; }
+  .commande{background:#111;color:#cfe8bd;border:2px solid #000;padding:12px;margin:10px 0;max-height:190px;overflow:auto;text-align:left;
+  font:.78rem/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre}
+  details{margin-top:14px} summary{cursor:pointer;font-weight:700;color:#8fd16a;padding:6px 0}
 </style>
 </head>
 <body>
@@ -120,10 +123,53 @@
 
     <div class="bloc">
       <h2>2. Installer NeoForge et les mods</h2>
-      <p class="note">Il faut Minecraft Java Edition sur PC. Le serveur tourne en <strong>1.21.1</strong>.</p>
+      <p class="note">Il faut Minecraft Java Edition sur un PC Windows. À faire <strong>une seule fois</strong> : la commande installe Java 21, NeoForge et les mods obligatoires.</p>
+      <ol>
+        <li>Lance Minecraft Java une fois si tu ne l'as jamais fait, puis <strong>ferme le jeu et le launcher</strong>.</li>
+        <li>Clique sur <strong>Copier la commande</strong> :
+          <button class="secondaire" type="button" id="copierCmd" data-copie="cmd">Copier la commande</button>
+          <pre class="commande" id="cmd" tabindex="0">&amp; {
+  $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'
+  [Net.ServicePointManager]::SecurityProtocol = 'Tls12'
+  $mc = "$env:APPDATA\.minecraft"; $mods = "$mc\mods"
+  if (-not (Test-Path "$mc\launcher_profiles*.json")) { throw "Lance Minecraft Java une fois, ferme-le, puis recolle la commande." }
+  Get-Process MinecraftLauncher, Minecraft -ErrorAction SilentlyContinue | Stop-Process -Force
+
+  Write-Host "1/3 Java 21" -ForegroundColor Green
+  $ou = "$env:ProgramFiles\Eclipse Adoptium\*21*\bin\java.exe", "$env:ProgramFiles\Java\*21*\bin\java.exe"
+  $java = Get-ChildItem $ou -ErrorAction SilentlyContinue | Select-Object -First 1
+  if (-not $java) {
+    winget install --id EclipseAdoptium.Temurin.21.JRE -e
+    $java = Get-ChildItem $ou -ErrorAction SilentlyContinue | Select-Object -First 1
+  }
+  if (-not $java) { throw "Java 21 n'est pas installe." }
+
+  Write-Host "2/3 NeoForge 21.1.264" -ForegroundColor Green
+  Push-Location $env:TEMP
+  Invoke-WebRequest -UseBasicParsing "https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.264/neoforge-21.1.264-installer.jar" -OutFile neoforge.jar
+  &amp; $java.FullName -jar neoforge.jar --install-client $mc
+  $code = $LASTEXITCODE; Pop-Location
+  if ($code -ne 0) { throw "NeoForge ne s'est pas installe." }
+
+  Write-Host "3/3 Mods" -ForegroundColor Green
+  New-Item -ItemType Directory -Force $mods | Out-Null
+  Remove-Item "$mods\*SecurityCraft*.jar", "$mods\animalx*.jar" -ErrorAction SilentlyContinue
+  Invoke-WebRequest -UseBasicParsing "https://cdn.modrinth.com/data/v8jzRtAt/versions/X9nq0PvS/%5B1.21.1%5D%20SecurityCraft%20v1.10.2.1.jar" -OutFile "$mods\SecurityCraft-1.10.2.1.jar"
+  Invoke-WebRequest -UseBasicParsing "https://cdn.modrinth.com/data/E6PtBqtC/versions/hHrXCC33/animalx_cats-1.0.1%2Bneoforge-1.21.1.jar" -OutFile "$mods\animalx_cats-1.0.1.jar"
+
+  Write-Host "Termine ! Mods installes :" -ForegroundColor Green
+  Get-ChildItem "$mods\*.jar" | ForEach-Object { "  " + $_.Name }
+  Write-Host "Ouvre le launcher et choisis NeoForge a gauche du bouton Jouer." -ForegroundColor Green
+}</pre></li>
+        <li>Clic droit sur le bouton <strong>Démarrer</strong> → <strong>Terminal</strong> (ou <strong>Windows PowerShell</strong>).</li>
+        <li>Colle avec <strong>Ctrl + V</strong>, puis appuie sur <strong>Entrée</strong>. Si Windows te demande une autorisation pour installer Java, accepte.</li>
+        <li>Attends le message vert <strong>« Termine ! »</strong>.</li>
+      </ol>
+      <p class="note">Facultatif : <a href="https://www.curseforge.com/minecraft/mc-mods/weather-glass/download/10608877" target="_blank" rel="noopener">Weather Glass</a> (pluie et givre sur les vitres), à mettre dans le dossier <code>%APPDATA%\.minecraft\mods</code>.</p>
+      <details><summary>Je préfère le faire à la main</summary>
       <ol>
         <li>Dans le launcher, lance la version <strong>1.21.1</strong> une fois, puis ferme le jeu.</li>
-        <li>Télécharge <a href="https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.264/neoforge-21.1.264-installer.jar" target="_blank" rel="noopener">NeoForge 21.1.264</a>, ouvre-le et choisis <strong>Install client</strong>.</li>
+        <li>Télécharge <a href="https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.264/neoforge-21.1.264-installer.jar" target="_blank" rel="noopener">NeoForge 21.1.264</a>, ferme le launcher, ouvre le fichier et choisis <strong>Install client</strong> (il faut Java 21).</li>
         <li>Clique pour télécharger les mods (déjà dans la bonne version) :
           <ul>
             <li><a href="https://cdn.modrinth.com/data/v8jzRtAt/versions/X9nq0PvS/%5B1.21.1%5D%20SecurityCraft%20v1.10.2.1.jar" target="_blank" rel="noopener">SecurityCraft</a> : coffres à code (<strong>obligatoire</strong>)</li>
@@ -133,16 +179,56 @@
         <li>Appuie sur <strong>Windows + R</strong>, tape <code>%APPDATA%\.minecraft</code> et valide.</li>
         <li>Mets les fichiers dans le dossier <code>mods</code> (crée-le s'il n'existe pas).</li>
       </ol>
+      </details>
+    </div>
+
+    <div class="bloc">
+      <h2>🎮 Jouer à la manette (facultatif)</h2>
+      <p>Le mod <strong>Controlify</strong> ajoute les manettes Xbox, PlayStation et Switch à Minecraft Java. Il s'installe seulement sur ton PC.</p>
+      <ol>
+        <li>Fais d'abord l'étape 2, puis ferme le jeu.</li>
+        <li>Copie cette commande et colle-la dans PowerShell, comme à l'étape 2 :
+          <button class="secondaire" type="button" id="copierManette" data-copie="cmdm">Copier la commande</button>
+          <pre class="commande" id="cmdm" tabindex="0">&amp; {
+  $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'
+  [Net.ServicePointManager]::SecurityProtocol = 'Tls12'
+  $mods = "$env:APPDATA\.minecraft\mods"
+  New-Item -ItemType Directory -Force $mods | Out-Null
+  Get-ChildItem $mods -Filter "controlify*.jar" | Remove-Item
+  Get-ChildItem $mods -Filter "yet_another_config_lib*.jar" | Remove-Item
+  Invoke-WebRequest -UseBasicParsing "https://cdn.modrinth.com/data/DOUdJVEm/versions/RqsNKKLK/controlify-3.0.1%2Blts%2B1.21.1-neoforge.jar" -OutFile "$mods\controlify-3.0.1.jar"
+  Invoke-WebRequest -UseBasicParsing "https://cdn.modrinth.com/data/1eAoo2KR/versions/7TVdVtxF/yet_another_config_lib_v3-3.8.2%2B1.21.1-neoforge.jar" -OutFile "$mods\yet_another_config_lib-3.8.2.jar"
+  Write-Host "Termine ! Branche ta manette, puis lance NeoForge." -ForegroundColor Green
+}</pre></li>
+        <li>Branche ta manette <strong>avant</strong> de lancer le jeu.</li>
+      </ol>
+    </div>
+
+    <div class="bloc">
+      <h2>🗺️ Mini-carte et coordonnées (facultatif)</h2>
+      <p>Le mod <strong>Xaero's Minimap</strong> affiche une mini-carte et tes coordonnées en permanence. Il s'installe seulement sur ton PC. Ferme le jeu, puis colle cette commande dans PowerShell, comme à l'étape 2 :</p>
+      <button class="secondaire" type="button" id="copierCarte" data-copie="cmdc">Copier la commande</button>
+      <pre class="commande" id="cmdc" tabindex="0">&amp; {
+  $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'
+  [Net.ServicePointManager]::SecurityProtocol = 'Tls12'
+  $mods = "$env:APPDATA\.minecraft\mods"
+  New-Item -ItemType Directory -Force $mods | Out-Null
+  Get-ChildItem $mods -Filter "xaerominimap*.jar" | Remove-Item
+  Invoke-WebRequest -UseBasicParsing "https://cdn.modrinth.com/data/1bokaNcj/versions/irjR7dHk/xaerominimap-neoforge-1.21.1-26.6.0.jar" -OutFile "$mods\xaerominimap-26.6.0.jar"
+  Write-Host "Termine ! Lance NeoForge pour voir la mini-carte." -ForegroundColor Green
+}</pre>
+      <p class="note">Sans mod : la touche <strong>F3</strong> affiche tes coordonnées, à la ligne <code>XYZ</code>.</p>
     </div>
 
     <div class="bloc">
       <h2>3. Rejoindre le serveur</h2>
       <ol>
         <li>Connecte-toi à l'espace membres en choisissant <strong>Java</strong> et copie l'adresse du serveur.</li>
-        <li>Dans le launcher, choisis le profil <strong>NeoForge</strong> et lance le jeu.</li>
+        <li>Dans le launcher, ouvre le menu à gauche du bouton <strong>Jouer</strong>, choisis <strong>NeoForge</strong>, puis lance. Il n'y est pas ? Onglet <strong>Configurations</strong> → coche <strong>Moddées</strong>.</li>
         <li><strong>Multijoueur</strong> → <strong>Ajouter un serveur</strong> → colle l'adresse → <strong>Terminé</strong>.</li>
       </ol>
-      <p class="note" style="margin-top:8px">Un souci ? Envoie une capture de l'erreur sur le Discord.</p>
+      <p class="note" style="margin-top:8px"><strong>« Client incompatible »</strong> : tu n'as pas choisi NeoForge. <strong>« Not whitelisted »</strong> : ton pseudo n'est pas encore validé, attends 5 minutes après la validation.</p>
+      <p class="note">Un autre souci ? Envoie une capture de l'erreur sur le Discord.</p>
     </div>
 
     <div class="bloc important">
@@ -216,6 +302,11 @@ $("btnAide").addEventListener("click", () => {
 
 $("lienMembres").href = CONFIG.membres;
 $("lienAccueil").href = CONFIG.accueil;
+
+document.querySelectorAll("[data-copie]").forEach(b=>b.addEventListener("click",async()=>{const c=$(b.dataset.copie);
+  try{await navigator.clipboard.writeText(c.textContent);b.textContent="Commande copiée ✔";}
+  catch{getSelection().selectAllChildren(c);b.textContent="Fais Ctrl+C pour copier";}
+  setTimeout(()=>b.textContent="Copier la commande",3000);}));
 
 verifier();
 setInterval(verifier, 60000);
