@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les Sayenkru – Serveur Java</title>
+<meta name="description" content="Statut et guide de connexion du serveur Minecraft Java Les Sayenkru.">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2b2b2b">
+<style>
+  :root { --vert:#4caf50; --rouge:#e53935; --orange:#ffa726; --gris:#9e9e9e; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: flex-start; justify-content: center;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #fff;
+    background: #1b1b1b repeating-linear-gradient(45deg, #222 0 20px, #1b1b1b 20px 40px);
+    padding: 40px 16px;
+  }
+  .carte {
+    width: 100%; max-width: 560px; background: #2b2b2b; border: 4px solid #000;
+    box-shadow: inset -4px -4px 0 #1a1a1a, inset 4px 4px 0 #444; padding: 28px 24px;
+  }
+  .haut { text-align: center; }
+  h1 { margin: 0 0 4px; font-size: 1.6rem; letter-spacing: 1px; }
+  .sous-titre { color: #aaa; margin: 0 0 24px; font-size: .95rem; }
+  .voyant {
+    width: 110px; height: 110px; margin: 0 auto 16px; border: 4px solid #000;
+    background: var(--gris); transition: background .3s;
+    box-shadow: inset -8px -8px 0 rgba(0,0,0,.25), inset 8px 8px 0 rgba(255,255,255,.2);
+  }
+  .voyant.up { background: var(--vert); animation: pulse 2s infinite; }
+  .voyant.down { background: var(--rouge); }
+  .voyant.late { background: var(--orange); }
+  @keyframes pulse { 50% { filter: brightness(1.25); } }
+  .etat { font-size: 1.5rem; font-weight: 800; margin: 0 0 6px; }
+  .maj { color: #888; font-size: .8rem; margin: 0 0 24px; }
+  #badge { display: none; margin: 0 auto 16px; height: 24px; }
+
+  button.principal {
+    width: 100%; padding: 14px; font-size: 1.05rem; font-weight: 700; color: #fff; cursor: pointer;
+    background: #3c8527; border: 3px solid #000; box-shadow: inset 0 -4px 0 #2a641c;
+  }
+  button.principal:active { box-shadow: inset 0 4px 0 #2a641c; }
+
+  button.secondaire {
+    width: 100%; margin-top: 10px; padding: 12px; font-size: 1rem; font-weight: 700; color: #fff; cursor: pointer;
+    background: #555; border: 3px solid #000; box-shadow: inset 0 -4px 0 #333;
+  }
+  a.secondaire {
+    display: block; margin-top: 10px; padding: 12px; font-size: 1rem; font-weight: 700; color: #fff;
+    text-decoration: none; background: #555; border: 3px solid #000; box-shadow: inset 0 -4px 0 #333;
+  }
+  #pseudo {
+    width: 100%; padding: 12px; font-size: 1rem; color: #fff; background: #111;
+    border: 3px solid #000; outline: none; margin-bottom: 10px;
+  }
+  #pseudo:focus { border-color: #3c8527; }
+  .msg { min-height: 1.3em; margin: 10px 0 0; font-weight: 600; }
+  .msg.erreur { color: #ff6b6b; }
+
+  #aide { display: none; margin-top: 24px; text-align: left; line-height: 1.55; }
+  #aide.ouvert { display: block; }
+  .bloc { background: #1f1f1f; border: 2px solid #000; padding: 16px 18px; margin-bottom: 14px; }
+  .bloc h2 { margin: 0 0 10px; font-size: 1.1rem; }
+  .bloc ol, .bloc ul { margin: 0; padding-left: 20px; }
+  .bloc li { margin-bottom: 6px; }
+  .bloc p { margin: 0 0 8px; }
+  code {
+    background: #111; border: 1px solid #000; padding: 1px 6px; font-family: ui-monospace, Menlo, Consolas, monospace;
+    color: #8bc34a;
+  }
+  .mention { color: #8ea1e1; font-weight: 600; }
+  .note { color: #bbb; font-size: .88rem; }
+  .important { border-color: #a33; }
+  .discord {
+    display: none; text-align: center; margin: 4px 0 0; padding: 12px; font-weight: 700;
+    background: #5865f2; color: #fff; text-decoration: none; border: 3px solid #000;
+  }
+  .pied { color: #666; font-size: .75rem; margin-top: 20px; text-align: center; }
+
+  .bloc a { color: #8ea1e1; }
+</style>
+</head>
+<body>
+<main class="carte">
+  <div class="haut">
+    <h1 id="nom">Les Sayenkru</h1>
+    <p class="sous-titre">Serveur Minecraft Java (PC)</p>
+
+    <div class="voyant" id="voyant"></div>
+    <img id="badge" alt="Statut">
+    <p class="etat" id="etat">Vérification…</p>
+    <p class="maj" id="maj"></p>
+
+    <button class="principal" id="btnAide">Comment se connecter au serveur ?</button>
+    <a class="secondaire" id="lienMembres" href="#">Déjà membre ? Espace membres</a>
+    <a class="secondaire" id="lienAccueil" href="#">Bedrock ou Java ? Changer de serveur</a>
+  </div>
+
+  <section id="aide">
+
+    <div class="bloc">
+      <h2>1. Demander l'accès sur Discord</h2>
+      <p>Pour des raisons de sécurité, l'adresse du serveur n'est pas publique. Seuls ceux qui donnent leur pseudo peuvent rejoindre.</p>
+      <ol>
+        <li>Va sur le Discord <strong>Les Sayenkru</strong>, dans le salon <strong>#minecraft-server</strong>.</li>
+        <li><strong>Sur ordinateur :</strong> clique sur l'icône <strong>Fils</strong> en haut à droite, puis sur <strong>Créer</strong>.<br>
+            <strong>Sur téléphone :</strong> appuie sur <strong>Créer un fil</strong>.</li>
+        <li>Donne un <strong>titre</strong> au fil (obligatoire) et laisse <strong>Fil privé</strong> coché.</li>
+        <li>Écris : <span class="mention">@Trunks</span> ou <span class="mention">@Chef</span> suivi de <strong>« Java »</strong> et de ton <strong>pseudo Minecraft Java</strong>.<br>
+            <span class="note">Sur téléphone, mentionne plutôt @Trunks : les mentions de rôle marchent mal. La mention doit s'afficher en couleur.</span></li>
+        <li>Envoie (touche Entrée, ou la flèche en bas à droite sur téléphone).</li>
+      </ol>
+      <p class="note" style="margin-top:8px">Ton pseudo Java n'est pas forcément le même que ton pseudo Xbox : il s'affiche dans le launcher Minecraft.</p>
+      <p class="note">Déjà membre sur Bedrock ? Pas besoin de Discord : fais ta demande dans l'espace membres, bouton <strong>Serveur Java (PC)</strong>.</p>
+      <a class="discord" id="lienDiscord" target="_blank" rel="noopener">Rejoindre le Discord</a>
+    </div>
+
+    <div class="bloc">
+      <h2>2. Installer NeoForge et les mods</h2>
+      <p class="note">Il faut Minecraft Java Edition sur PC. Le serveur tourne en <strong>1.21.1</strong>.</p>
+      <ol>
+        <li>Dans le launcher, lance la version <strong>1.21.1</strong> une fois, puis ferme le jeu.</li>
+        <li>Télécharge <a href="https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.264/neoforge-21.1.264-installer.jar" target="_blank" rel="noopener">NeoForge 21.1.264</a>, ouvre-le et choisis <strong>Install client</strong>.</li>
+        <li>Télécharge les mods, toujours en version <strong>NeoForge 1.21.1</strong> :
+          <ul>
+            <li><a href="https://www.curseforge.com/minecraft/mc-mods/security-craft/files/8325196" target="_blank" rel="noopener">SecurityCraft</a> : coffres à code (<strong>obligatoire</strong>)</li>
+            <li><a href="https://www.modpackindex.com/mod/241785/animalx-realistic-cats" target="_blank" rel="noopener">AnimalX: Realistic Cats</a> : chats réalistes (<strong>obligatoire</strong>)</li>
+            <li><a href="https://www.curseforge.com/projects/1757481" target="_blank" rel="noopener">Weather Glass</a> : pluie et givre sur les vitres (facultatif)</li>
+          </ul></li>
+        <li>Appuie sur <strong>Windows + R</strong>, tape <code>%APPDATA%\.minecraft</code> et valide.</li>
+        <li>Mets les fichiers dans le dossier <code>mods</code> (crée-le s'il n'existe pas).</li>
+      </ol>
+    </div>
+
+    <div class="bloc">
+      <h2>3. Rejoindre le serveur</h2>
+      <ol>
+        <li>Connecte-toi à l'espace membres en choisissant <strong>Java</strong> et copie l'adresse du serveur.</li>
+        <li>Dans le launcher, choisis le profil <strong>NeoForge</strong> et lance le jeu.</li>
+        <li><strong>Multijoueur</strong> → <strong>Ajouter un serveur</strong> → colle l'adresse → <strong>Terminé</strong>.</li>
+      </ol>
+      <p class="note" style="margin-top:8px">Un souci ? Envoie une capture de l'erreur sur le Discord.</p>
+    </div>
+
+    <div class="bloc important">
+      <h2>Règles du serveur</h2>
+      <ul>
+        <li>En rejoignant le serveur, tu t'engages à respecter les règles.</li>
+        <li>Respecte les constructions des autres et <strong>ne prends aucun objet</strong> qui ne t'appartient pas.</li>
+        <li>Le non-respect des consignes (message dans le mauvais salon, pas de mention, propos inappropriés ou insultants) peut entraîner des sanctions.</li>
+      </ul>
+    </div>
+
+  </section>
+
+</main>
+
+<script>
+/* ================= CONFIG ================= */
+const CONFIG = {
+  nom: "Les Sayenkru",
+  // Lien du badge healthchecks.io au format JSON du serveur Java. Vide = « En préparation ».
+  badgeJson: "",
+  // Lien d'invitation Discord (optionnel). Laisse "" pour masquer le bouton.
+  discord: "",
+  // Adresse de l'espace membres (le Worker Cloudflare)
+  membres: "https://accounts.status-serverbedrockminecraft-lessayenkru.rtech-tresbell.fr/?edition=java",
+  // Page de choix Bedrock / Java
+  accueil: "https://status-serverminecraft-lessayenkru.rtech-tresbell.fr/",
+};
+/* ========================================== */
+
+const $ = id => document.getElementById(id);
+$("nom").textContent = CONFIG.nom;
+document.title = CONFIG.nom + " – Serveur Java";
+if (CONFIG.discord) { $("lienDiscord").href = CONFIG.discord; $("lienDiscord").style.display = "block"; }
+
+const TEXTES = {
+  up:   "🟢 En ligne",
+  late: "🟠 En retard (peut-être en redémarrage)",
+  down: "🔴 Hors ligne",
+};
+
+function heure() {
+  return "Vérifié à " + new Date().toLocaleTimeString("fr-FR", {hour:"2-digit", minute:"2-digit"});
+}
+
+async function verifier() {
+  if (!CONFIG.badgeJson) { $("etat").textContent = "🛠️ En préparation"; return; }
+  try {
+    const r = await fetch(CONFIG.badgeJson + "?t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    const data = await r.json();
+    $("badge").style.display = "none";
+    $("voyant").style.display = "";
+    $("voyant").className = "voyant " + (TEXTES[data.status] ? data.status : "");
+    $("etat").textContent = TEXTES[data.status] || "❔ Statut inconnu";
+  } catch (e) {
+    // Plan B : si le navigateur bloque le JSON, on affiche le badge image officiel
+    $("voyant").style.display = "none";
+    $("badge").src = CONFIG.badgeJson.replace(/\.json$/, ".svg") + "?t=" + Date.now();
+    $("badge").style.display = "block";
+    $("etat").textContent = "";
+  }
+  $("maj").textContent = heure();
+}
+
+$("btnAide").addEventListener("click", () => {
+  const ouvert = $("aide").classList.toggle("ouvert");
+  $("btnAide").textContent = ouvert ? "Masquer les explications" : "Comment se connecter au serveur ?";
+  if (ouvert) $("aide").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+$("lienMembres").href = CONFIG.membres;
+$("lienAccueil").href = CONFIG.accueil;
+
+verifier();
+setInterval(verifier, 60000);
+</script>
+</body>
+</html>
